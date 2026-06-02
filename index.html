@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style/style.css">
+    <title>🎱 Juego de Bingo</title>
+</head>
+
+<body>
+    <button id="btnSound" class="sound-toggle" onclick="toggleSound()">🔊</button>
+
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🎱 Juego de Bingo</h1>
+        </div>
+
+        <div class="game-panel">
+            <p class="pdrawBall" id="pdrawBall">🎲 -</p>
+            <div class="controls">
+                <label>🎴 Cantidad de cartones de Bingo:</label>
+                <input type="text" id="txtInput" placeholder="Ingrese el número de cartones">
+                <div class="button-group">
+                    <button onclick="draw()">🎴 Cartones</button>
+                    <button id="btnDrawBall" class="btn-primary" onclick="drawBall()">🎲 SORTEO</button>
+                    <button id="btnAutoDraw" onclick="toggleAutoDraw()">▶ Auto</button>
+                    <button onclick="clearCards()">🧹 Limpiar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <p id="pCount">📋 No. de cartones: 0</p>
+            <p id="pBallCount">📦 Bolsa: 75</p>
+        </div>
+
+        <div id="ballHistory"></div>
+
+        <div id="divBingoCard" class="card-grid"></div>
+    </div>
+
+    <!-- Modal Ganador -->
+    <div id="winnerModal" class="winner-modal">
+        <div id="confettiContainer"></div>
+        <div class="winner-modal-content">
+            <div class="winner-badge">🏆</div>
+            <h2>¡BINGO!</h2>
+            <p id="winnerNameDisplay" class="winner-name"></p>
+            <p id="winnerLineDisplay" class="winner-line"></p>
+            <p id="winnerCardRef" class="winner-card-ref"></p>
+            <div class="modal-buttons">
+                <button class="btn-primary" onclick="restartGame()">🔄 Jugar de nuevo</button>
+                <button onclick="continuePlaying()">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script/bingoCard.js"></script>
+    <script src="script/ballDraw.js"></script>
+    <script src="script/script.js"></script>
+</body>
+
+</html>
